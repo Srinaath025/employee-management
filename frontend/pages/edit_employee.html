@@ -1,0 +1,99 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Employee</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <script src="{% static 'js/validation.js' %}" defer></script>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Edit Employee</h1>
+
+    {% for message in messages %}
+        <div class="message {{ message.tags }}">
+            {{ message }}
+        </div>
+    {% endfor %}
+
+    <form method="POST" onsubmit="return validateForm()">
+
+        {% csrf_token %}
+
+        <label>Employee ID</label>
+        <input type="text"
+               value="EMP{{ employee.id|stringformat:'03d' }}"
+               disabled>
+
+        <label>Full Name</label>
+        <input type="text"
+               id="full_name"
+               name="full_name"
+               value="{{ employee.full_name }}"
+               required>
+
+        <label>Email</label>
+        <input type="email"
+               name="email"
+               value="{{ employee.email }}"
+               required>
+
+        <label>Mobile Number</label>
+        <input type="text"
+               id="mobile"
+               name="mobile"
+               value="{{ employee.mobile }}"
+               maxlength="10"
+               inputmode="numeric"
+               required>
+
+        <label>Department</label>
+        <select name="department" required>
+
+            {% for department in departments %}
+                <option value="{{ department }}"
+                    {% if employee.department == department %}
+                        selected
+                    {% endif %}>
+                    {{ department }}
+                </option>
+            {% endfor %}
+
+        </select>
+
+        <label>Joining Date</label>
+        <input type="date"
+               name="joining_date"
+               value="{{ employee.joining_date|date:'Y-m-d' }}"
+               required>
+
+        <label>Salary (INR ₹)</label>
+        <input type="number"
+               name="salary"
+               value="{{ employee.salary }}"
+               min="0.01"
+               step="0.01"
+               required>
+
+        <button type="submit">Update Employee</button>
+
+        <a href="{% url 'employee_list' %}" class="back-link">
+            Cancel
+        </a>
+
+    </form>
+
+</div>
+
+</body>
+</html>
